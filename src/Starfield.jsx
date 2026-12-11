@@ -1,6 +1,11 @@
 import React, { useEffect, useRef } from "react";
 
 const MOUSE_RADIUS = 80;
+const SHOOTING_STARS = [
+  { x: 0.8, y: 0.1, period: 9000, offset: 0 },
+  { x: 0.55, y: 0.22, period: 12000, offset: 4500 },
+  { x: 0.95, y: 0.4, period: 15000, offset: 8500 },
+];
 
 function makeStars(width, height) {
   const count = Math.min(220, Math.max(60, Math.round((width * height) / 9000)));
@@ -14,7 +19,7 @@ function makeStars(width, height) {
       y,
       vx: 0,
       vy: 0,
-      r: 0.35 + Math.random() * 0.35,
+      r: 0.45 + Math.random() * 0.35,
       phase: Math.random() * Math.PI * 2,
       speed: 0.6 + Math.random() * 1.6,
       hue: Math.random() < 0.35 ? "198,184,255" : "255,255,255",
@@ -31,7 +36,8 @@ export default function Starfield() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return undefined;
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduceMotion = motionPreference.matches;
     const mouse = { x: -9999, y: -9999 };
     let width = 0;
     let height = 0;
@@ -46,6 +52,7 @@ export default function Starfield() {
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       stars = makeStars(width, height);
+      if (reduceMotion) render(0);
     }
 
     function render(time) {
@@ -81,6 +88,25 @@ export default function Starfield() {
         ctx.arc(s.x, s.y, radius, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      if (!reduceMotion) {
+        for (const star of SHOOTING_STARS) {
+          const progress = ((time + star.offset) % star.period) / 1400;
+          if (progress >= 1) continue;
+          const x = width * star.x - progress * 260;
+          const y = height * star.y + progress * 180;
+          const opacity = Math.sin(progress * Math.PI) * 0.65;
+          const gradient = ctx.createLinearGradient(x, y, x + 120, y - 83);
+          gradient.addColorStop(0, `rgba(244,247,251,${opacity})`);
+          gradient.addColorStop(1, "rgba(155,124,255,0)");
+          ctx.strokeStyle = gradient;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + 120, y - 83);
+          ctx.stroke();
+        }
+      }
     }
 
     function loop(time) {
@@ -100,16 +126,22 @@ export default function Starfield() {
       cancelAnimationFrame(frame);
       if (!document.hidden && !reduceMotion) frame = requestAnimationFrame(loop);
     }
+    function onMotionChange(event) {
+      reduceMotion = event.matches;
+      cancelAnimationFrame(frame);
+      if (reduceMotion) render(0);
+      else if (!document.hidden) frame = requestAnimationFrame(loop);
+    }
 
     resize();
-    if (reduceMotion) render(0);
-    else frame = requestAnimationFrame(loop);
+    if (!reduceMotion) frame = requestAnimationFrame(loop);
 
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", onLeave);
     window.addEventListener("blur", onLeave);
     document.addEventListener("visibilitychange", onVisibility);
+    motionPreference.addEventListener("change", onMotionChange);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
@@ -117,6 +149,7 @@ export default function Starfield() {
       document.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("blur", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
+      motionPreference.removeEventListener("change", onMotionChange);
     };
   }, []);
 

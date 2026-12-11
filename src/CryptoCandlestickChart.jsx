@@ -181,8 +181,7 @@ export default function CryptoCandlestickChart() {
       <div className="mx-auto w-full max-w-[1600px]">
         <div className="mb-6 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.24em] text-[#C6B8FF]">Live crypto markets</p>
-            <h2 className="mt-2 text-3xl font-black sm:text-4xl">Crypto candlestick chart</h2>
+            <h2 className="text-xs font-black uppercase tracking-[0.24em] text-[#C6B8FF]">Live crypto markets</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[#B7C0D8]">
               Explore spot-market price history. Candles refresh every two seconds; market data may be delayed or unavailable.
             </p>

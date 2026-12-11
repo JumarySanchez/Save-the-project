@@ -493,7 +493,7 @@ function Logo({ logoSizeClass = "h-12 sm:h-16", textSizeClass = "text-base sm:te
         src={logoPng}
         alt="Calo Capital insurance and financial planning logo"
         className={`${logoSizeClass} w-auto shrink-0 self-center object-contain`}
-        style={{ background: "transparent", height: "clamp(21px, calc(5.6vw - 35px), 41px)", width: "auto" }}
+        style={{ background: "transparent", filter: "brightness(0) invert(1)", height: "clamp(21px, calc(5.6vw - 35px), 41px)", width: "auto" }}
       />
       <div className="min-w-0 text-left leading-tight">
         <p className={`${textSizeClass} font-black uppercase tracking-wide text-[#F4F7FB]`}>Calo Capital</p>
@@ -844,126 +844,60 @@ const SERVICE_TABS = [
 ];
 
 function AgencyIntro({ navigate }) {
-  const [active, setActive] = useState("life");
-  const [showCalc, setShowCalc] = useState(false);
-  const tab = SERVICE_TABS.find((item) => item.id === active);
-  const hasCalc = active === "life" || active === "annuities";
-
-  const selectTab = (id) => {
-    setActive(id);
-    setShowCalc(false);
-  };
-
+  const [calculator, setCalculator] = useState(null);
+  const [inflationYears, setInflationYears] = useState(24);
+  const calculatorRef = useRef(null);
   useEffect(() => {
-    const timer = setTimeout(() => {
-      const currentIndex = SERVICE_TABS.indexOf(tab);
-      const nextIndex = (currentIndex + 1 + SERVICE_TABS.length) % SERVICE_TABS.length;
-      selectTab(SERVICE_TABS[nextIndex].id);
-    }, 5000);
-
-    return () => clearTimeout(timer);
-  }, [tab]);
-
-  const step = (delta) => {
-    const currentIndex = SERVICE_TABS.indexOf(tab);
-    const nextIndex = (currentIndex + delta + SERVICE_TABS.length) % SERVICE_TABS.length;
-    selectTab(SERVICE_TABS[nextIndex].id);
-  };
-
-  const go = (event, href) => {
-    event.preventDefault();
-    navigate(href);
-  };
-  const APP_CTA = { href: "https://app.calocapital.io/#/quote", label: "Visit the Calo Capital app for a free quote", external: true };
-  const cta = active === "digital" ? { href: "https://app.calocapital.io/#/inflation", label: "Beat inflation", external: true } : active === "business" ? { href: "https://app.calocapital.io/#/debt", label: "Crush my debt", external: true } : APP_CTA;
+    if (calculator) calculatorRef.current?.focus();
+  }, [calculator]);
+  const cards = [
+    { ...SERVICE_TABS[0], cardTitle: "Know your coverage number", description: "What your family would need if you weren't here tomorrow.", action: "Run my numbers" },
+    { ...SERVICE_TABS[1], cardTitle: "Income you can count on", description: "Fixed annuities can provide retirement income.", action: "Plan my income", actionHref: "https://app.calocapital.io/#/retire" },
+    { ...SERVICE_TABS[3], cardTitle: "See what inflation takes", description: "Slide to see what $100 of spending could cost later, at 3% a year.", action: "Beat inflation", actionHref: "https://app.calocapital.io/#/inflation" },
+    { ...SERVICE_TABS[2], cardTitle: "Pay debt down faster", description: "Smallest balance first, or highest rate first. Compare both.", action: "Crush my debt", actionHref: "https://app.calocapital.io/#/debt" },
+  ];
   return (
     <section id="agency" className="agency-intro bg-[#050816] px-5 py-20 text-[#F4F7FB]" style={{ "--agency-bg-image": `url(${AGENCY_BG})` }}>
       <div className="mx-auto w-full max-w-[min(1100px,94vw)]">
         <p className="text-xs font-black uppercase tracking-[0.3em] text-[#9B7CFF]">Protection &amp; Financial Planning</p>
-        <div key={active} className="agency-slide mt-8 grid items-start gap-10 lg:gap-14" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(460px,100%),1fr))" }}>
-          <div className="min-w-0">
-            <div className="agency-photo">
-              <img className="agency-photo-image" src={tab.photo} alt={tab.photoAlt} />
-              <a className="agency-photo-credit" href={tab.photoCreditUrl} target="_blank" rel="noopener noreferrer">
-                Photo: {tab.photoCredit}
-              </a>
-            </div>
-            <p className="mt-4 px-2 text-[12px] italic leading-[1.6] text-[#B7C0D8]">General education only, not insurance, investment, tax or legal advice. Details vary by policy, issuer and state.</p>
-          </div>
-          <div id="agency-service-panel" role="group" aria-roledescription="slide" aria-label={`${tab.title}: slide ${SERVICE_TABS.indexOf(tab) + 1} of ${SERVICE_TABS.length}`} className="min-w-0">
-            {hasCalc && showCalc ? (
-              <>
-                <button type="button" onClick={() => setShowCalc(false)} className="mb-4 text-sm font-black text-[#C6B8FF] underline underline-offset-4">
-                  ← Back to {tab.title.toLowerCase()} facts
-                </button>
-                {active === "life" ? <LifeInsuranceCalculator navigate={navigate} /> : <RetirementCalculator navigate={navigate} />}
-              </>
-            ) : (
-              <div className="rounded-3xl border border-[#B7C0D8]/20 bg-[#111a31]/90 p-6 sm:p-8">
-                <h2 id="agency-topic-heading" className="agency-topic">{tab.heading || tab.title}</h2>
-                <ul className="mt-7 flex flex-col" style={{ gap: "1.25rem" }}>
-                  {tab.facts.map(([headline, detail]) => (
-                    <li key={headline}>
-                      <p className="text-[16px] font-black text-[#C6B8FF]">{headline}</p>
-                      <p className="mt-1 text-[15px] text-[#B7C0D8]" style={{ lineHeight: 1.6 }}>{detail}</p>
-                    </li>
-                  ))}
-                </ul>
-                <div className="agency-cta-row mt-8 flex flex-wrap items-center gap-3">
-                  {hasCalc && (active === "annuities" ? (
-                    <a href="https://app.calocapital.io/#/retire" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#6D5EF5] px-7 py-3 font-black text-white transition hover:bg-[#7B6DF7]">
-                      Plan my income
-                    </a>
-                  ) : (
-                    <button type="button" onClick={() => setShowCalc(true)} className="rounded-full bg-[#6D5EF5] px-7 py-3 font-black text-white transition hover:bg-[#7B6DF7]">
-                      {active === "life" ? "Run my numbers" : "Plan my income"}
-                    </button>
-                  ))}
-                  {active === "annuities" && (
-                    <a href="https://app.calocapital.io/#/quote" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#6D5EF5] px-7 py-3 font-black text-white transition hover:bg-[#7B6DF7]">
-                      Get my quote
-                    </a>
-                  )}
-                  {active === "life" && (
-                    <a href="https://app.calocapital.io/#/life" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#6D5EF5] px-7 py-3 font-black text-white transition hover:bg-[#7B6DF7]">
-                      See 5 coverage types
-                    </a>
-                  )}
-                  {cta !== APP_CTA && (
-                    <a
-                      href={cta.href}
-                      {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : { onClick: (event) => go(event, cta.href) })}
-                      className="rounded-full bg-[#6D5EF5] px-7 py-3 font-black text-white transition hover:bg-[#7B6DF7]"
-                    >
-                      {cta.label}
-                    </a>
-                  )}
-                </div>
+        <h2 className="agency-heading">One plan for everything your money does.</h2>
+        <p className="agency-subtitle">Start anywhere. Each tool takes a minute.</p>
+        <div className="agency-grid">
+          {cards.map((card) => (
+            <article key={card.id} className={`agency-card agency-card-${card.id}`}>
+              <div className="agency-card-content">
+                <h3>{card.cardTitle}</h3>
+                <p>{card.description}</p>
+                {card.id === "digital" && (
+                  <div className="agency-inflation">
+                    <label htmlFor="inflation-years">In {inflationYears} years <strong>${Math.round(100 * 1.03 ** inflationYears)}</strong></label>
+                    <input id="inflation-years" type="range" min="0" max="40" value={inflationYears} onChange={(event) => setInflationYears(Number(event.target.value))} />
+                  </div>
+                )}
+                {card.actionHref ? (
+                  <a className="agency-card-action" href={card.actionHref} target="_blank" rel="noopener noreferrer">{card.action} <span aria-hidden="true">→</span></a>
+                ) : (
+                  <button className="agency-card-action" type="button" onClick={() => setCalculator(calculator === "life" ? null : "life")} aria-expanded={calculator === "life"} aria-controls="agency-calculator">{card.action} <span aria-hidden="true">→</span></button>
+                )}
+                <details className="agency-facts">
+                  <summary>Learn more about {card.title.toLowerCase()}</summary>
+                  <ul>{card.facts.map(([headline, detail]) => <li key={headline}><strong>{headline}</strong> {detail}</li>)}</ul>
+                  {card.id === "life" && <a href="https://app.calocapital.io/#/life" target="_blank" rel="noopener noreferrer">See 5 coverage types →</a>}
+                  {card.id === "annuities" && <a href="https://app.calocapital.io/#/quote" target="_blank" rel="noopener noreferrer">Get my quote →</a>}
+                  {card.id === "annuities" && <button type="button" onClick={() => setCalculator(calculator === "annuities" ? null : "annuities")} aria-expanded={calculator === "annuities"} aria-controls="agency-calculator">Retirement readiness calculator →</button>}
+                </details>
               </div>
-            )}
-          </div>
+              <div className="agency-card-photo">
+                <img src={card.photo} alt={card.photoAlt} />
+                <a className="agency-photo-credit" href={card.photoCreditUrl} target="_blank" rel="noopener noreferrer">Photo: {card.photoCredit}</a>
+              </div>
+            </article>
+          ))}
         </div>
-        <div className="mt-10 flex items-center justify-center gap-5" role="group" aria-label="Services slideshow controls">
-          <button type="button" aria-label="Previous slide" onClick={() => step(-1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-[#B7C0D8]/30 text-[#C6B8FF] transition hover:border-[#C6B8FF]">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-          </button>
-          <div className="flex items-center gap-2" role="tablist" aria-label="Choose slide">
-            {SERVICE_TABS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={active === item.id}
-                aria-label={item.title}
-                onClick={() => selectTab(item.id)}
-                className={`agency-dot ${active === item.id ? "is-active" : ""}`}
-              />
-            ))}
-          </div>
-          <button type="button" aria-label="Next slide" onClick={() => step(1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-[#B7C0D8]/30 text-[#C6B8FF] transition hover:border-[#C6B8FF]">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-          </button>
+        <div id="agency-calculator" ref={calculatorRef} tabIndex={-1} className="agency-calculator" hidden={!calculator}>
+          {calculator === "life" ? <LifeInsuranceCalculator navigate={navigate} /> : calculator === "annuities" ? <RetirementCalculator navigate={navigate} /> : null}
         </div>
+        <p className="mt-4 text-[12px] italic leading-[1.6] text-[#B7C0D8]">General education only, not insurance, investment, tax or legal advice. Details vary by policy, issuer and state.</p>
       </div>
     </section>
   );
@@ -1112,29 +1046,27 @@ function LifeInsuranceCalculator({ navigate }) {
 }
 
 function FourCs() {
+  const [active, setActive] = useState(0);
   return (
     <section id="four-cs" aria-labelledby="four-cs-heading" className="fc-section bg-[#050816] px-5 py-20 text-[#F4F7FB]">
       <div className="fc-wrap">
         <div className="fc-head">
-          <h2 id="four-cs-heading" className="fc-title">The Four C's: how we look at the whole picture</h2>
+          <h2 id="four-cs-heading" className="fc-title">The Four C's</h2>
           <p className="fc-intro">
             Before we recommend any insurance, we look at what a family or business already has, in four areas, and ask how each one is protected and passed on.
           </p>
+          <p className="fc-card-text" id="four-cs-description" aria-live="polite">{FOUR_CS[active][1]}</p>
+          <p className="fc-disclaimer">
+            The Four C's is an educational framework for planning conversations. CaloCapital does not provide investment advice or recommend any security, digital asset or commodity.
+          </p>
         </div>
-        <div className="fc-grid">
-          <div className="fc-line" aria-hidden="true">
-            {FOUR_CS.map(([name]) => <span key={name} className="fc-dot" />)}
-          </div>
-          {FOUR_CS.map(([name, text]) => (
-            <article key={name} className="fc-card">
-              <h3 className="fc-card-title">{name}</h3>
-              <p className="fc-card-text">{text}</p>
-            </article>
+        <div className="fc-grid" role="group" aria-label="Explore the Four C's">
+          {FOUR_CS.map(([name], index) => (
+            <button type="button" key={name} className={`fc-card ${active === index ? "is-active" : ""}`} onClick={() => setActive(index)} aria-pressed={active === index} aria-controls="four-cs-description">
+              <span className="fc-card-title">{name}</span>
+            </button>
           ))}
         </div>
-        <p className="fc-disclaimer">
-          The Four C's is an educational framework for planning conversations. CaloCapital does not provide investment advice or recommend any security, digital asset or commodity.
-        </p>
       </div>
     </section>
   );
@@ -1206,11 +1138,145 @@ function CookieNotice({ onAccept, onContinue, error }) {
   );
 }
 
+const FINANCIAL_QUOTES = [
+  {
+    topic: "Building wealth",
+    quote: "A small leak will sink a great ship.",
+    author: "Benjamin Franklin",
+    source: "The Way to Wealth, 1758",
+    url: "https://human.libretexts.org/Bookshelves/Literature_and_Literacy/American_Literature/Becoming_America_-_An_Exploration_of_American_Literature_from_Precolonial_to_Post-Revolution/03%3A_Revolutionary_and_Early_National_Period_Literature/3.03%3A_Benjamin_Franklin_(17061790)/3.3.01%3A_The_Way_to_Wealth_(1758)",
+  },
+  {
+    topic: "Life insurance",
+    quote: "I favor it as one of the great institutions of modern society.",
+    author: "William H. Taft",
+    source: "Life Insurance and Its Benefits, 1913",
+    url: "https://archive.org/stream/lifeinsuranceits00taftrich/lifeinsuranceits00taftrich_djvu.txt",
+  },
+  {
+    topic: "Blockchain",
+    quote: "We propose a solution to the double-spending problem using a peer-to-peer network.",
+    author: "Satoshi Nakamoto",
+    source: "Bitcoin: A Peer-to-Peer Electronic Cash System, 2008",
+    url: "https://bitcoin.org/bitcoin.pdf",
+  },
+];
+
+function QuoteCarousel() {
+  const [playing, setPlaying] = useState(true);
+  const viewportRef = useRef(null);
+
+  useEffect(() => {
+    if (playing && viewportRef.current) viewportRef.current.scrollLeft = 0;
+  }, [playing]);
+
+  return (
+    <section className="quote-section" aria-labelledby="quote-heading">
+      <div className="quote-wrap">
+        <div className="quote-heading-row">
+          <div>
+            <p className="quote-eyebrow">Perspective for your journey</p>
+            <h2 id="quote-heading">Wisdom worth sharing.</h2>
+          </div>
+          <button type="button" className="quote-pause" onClick={() => setPlaying((current) => !current)}>{playing ? "Pause quotes" : "Play quotes"}</button>
+        </div>
+        <div ref={viewportRef} className={`quote-viewport ${playing ? "is-playing" : "is-paused"}`} tabIndex={playing ? undefined : 0} aria-label={playing ? undefined : "Scroll to see more quotes"}>
+          <div className="quote-track">
+            {[false, true].map((duplicate) => (
+              <div className="quote-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+                {FINANCIAL_QUOTES.map((quote) => (
+                  <article key={quote.author} className="quote-card">
+                    <p className="quote-topic">{quote.topic}</p>
+                    <blockquote>“{quote.quote}”</blockquote>
+                    <p className="quote-author">— {quote.author}</p>
+                    <p className="quote-citation">{quote.source}</p>
+                  </article>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+        <details className="quote-sources">
+          <summary>Quote sources</summary>
+          <ul>{FINANCIAL_QUOTES.map((quote) => <li key={quote.author}><a href={quote.url} target="_blank" rel="noopener noreferrer">{quote.author}: {quote.source} ↗</a></li>)}</ul>
+        </details>
+      </div>
+    </section>
+  );
+}
+
+function AppShowcase() {
+  const features = [
+    ["Free quote", "Explore your coverage options", "https://app.calocapital.io/#/quote"],
+    ["Calo Compass", "Start with your goals", "https://app.calocapital.io/#/compass"],
+    ["Retirement income", "Explore your retirement outlook", "https://app.calocapital.io/#/retire"],
+    ["Debt and inflation", "Plan your next move", "https://app.calocapital.io/#/tools"],
+  ];
+
+  return (
+    <section className="app-showcase" aria-labelledby="app-showcase-heading">
+      <div className="app-showcase-wrap">
+        <div className="app-showcase-copy">
+          <p className="app-showcase-eyebrow">Calo Capital, wherever you are</p>
+          <h2 id="app-showcase-heading">Your plan lives<br />in the Calo app.</h2>
+          <p className="app-showcase-intro">Explore quotes and financial calculators on your phone or computer.</p>
+          <a className="app-showcase-link" href="https://app.calocapital.io/" target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true" /> Open the Calo app <span aria-hidden="true">↗</span>
+          </a>
+          <div className="app-showcase-features">
+            {features.map(([title, description, href]) => (
+              <a key={title} href={href} target="_blank" rel="noopener noreferrer">
+                <strong>{title} <span aria-hidden="true">↗</span></strong>
+                <span>{description}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="app-phone-stage">
+          <div className="app-phone" aria-hidden="true">
+            <div className="app-phone-screen">
+              <div className="app-phone-status"><span>9:41</span><span className="app-phone-notch" /><span>● ▰</span></div>
+              <div className="app-phone-address">app.calocapital.io</div>
+              <div className="app-phone-heading"><strong>Your plan</strong><span>CALO CAPITAL</span></div>
+              <div className="app-phone-tile app-phone-coverage">
+                <span>Coverage your family may need</span>
+                <strong>$980,000</strong>
+                <div className="app-phone-bars"><i /><i /><i /></div>
+                <div className="app-phone-bar-labels"><span>Income</span><span>Debts</span><span>Covered</span></div>
+              </div>
+              <div className="app-phone-tiles">
+                <div className="app-phone-tile">
+                  <span>Retirement</span>
+                  <div className="app-phone-ring"><strong>57%</strong></div>
+                </div>
+                <div className="app-phone-tile app-phone-inflation">
+                  <span>$100 in 24 years</span>
+                  <strong>$203</strong>
+                  <svg viewBox="0 0 100 50" fill="none"><path d="M4 45 Q50 27 96 4" stroke="#C6B8FF" strokeWidth="2.5" /></svg>
+                </div>
+              </div>
+              <div className="app-phone-tile app-phone-digital">
+                <span>Explore your options</span>
+                <div><strong>Financial tools</strong><svg viewBox="0 0 100 28" fill="none"><path d="M2 23 L18 17 L30 19 L44 10 L56 13 L72 5 L84 8 L98 2" stroke="#9B7CFF" strokeWidth="2.5" /></svg></div>
+              </div>
+              <div className="app-phone-button">Explore the app</div>
+              <div className="app-phone-nav"><span>Protect</span><span>Save</span><span>Retire</span><span>Plan</span></div>
+              <div className="app-phone-home" />
+            </div>
+          </div>
+          <p className="app-phone-caption">Illustrative preview. Figures are examples, not personal results.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function HomePage({ setPage, navigate }) {
   return (
     <>
       <HeroSection />
       <AgencyIntro navigate={navigate} />
+      <AppShowcase />
       <div className="fourcs-sky">
         <div className="fourcs-sky-bg" aria-hidden="true">
           <FinancingSections hero onNavigate={navigate} />
@@ -1220,6 +1286,7 @@ function HomePage({ setPage, navigate }) {
       <Suspense fallback={<section className="w-full bg-[#050816] px-4 py-14 text-[#B7C0D8] sm:px-8" aria-busy="true">Loading crypto chart…</section>}>
         <CryptoCandlestickChart />
       </Suspense>
+      <QuoteCarousel />
       <FinancingSections onNavigate={navigate} />
     </>
   );
@@ -1528,7 +1595,7 @@ function GlobalStyles() {
       .fc-line { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; height: 12px; margin-bottom: -4px; }
       .fc-line::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; border-top: 1px dashed rgba(155,124,255,.4); }
       .fc-dot { position: relative; justify-self: start; margin-left: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--fc-accent); box-shadow: 0 0 10px 2px rgba(155,124,255,.7); }
-      .fc-card { display: flex; flex-direction: column; min-width: 0; padding: 28px 18px; border-radius: 22px; border: 1px solid rgba(155,124,255,.22); background: linear-gradient(135deg, rgba(155,124,255,.18), #050816 75%); color: inherit; text-decoration: none; transition: border-color .3s ease, box-shadow .3s ease; }
+      .fc-card { display: flex; flex-direction: column; min-width: 0; padding: 28px 18px; border-radius: 0; border: 1px solid rgba(155,124,255,.22); background: linear-gradient(135deg, rgba(155,124,255,.18), #050816 75%); color: inherit; text-decoration: none; transition: border-color .3s ease, box-shadow .3s ease; }
       .fc-card:hover { color: inherit; border-color: rgba(155,124,255,.7); box-shadow: 0 0 28px rgba(155,124,255,.28); }
       .fc-card:focus-within { border-color: rgba(155,124,255,.7); box-shadow: 0 0 28px rgba(155,124,255,.28); }
       .fc-card-title { padding: 0 10px; font-family: var(--font-display); font-size: clamp(1.7rem, 2.4vw, 2.2rem); font-weight: 700; line-height: 1.1; color: #F4F7FB; }
@@ -1543,6 +1610,118 @@ function GlobalStyles() {
       @media (max-width: 640px) {
                 .fc-grid { grid-template-columns: minmax(0, 1fr); }
       }
+      .fc-wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 7vw, 6rem); }
+      .fc-head { display: block; margin: 0; }
+      .fc-title { font-family: inherit; font-size: clamp(2.4rem, 4.5vw, 3.6rem); font-weight: 900; }
+      .fc-intro { margin-top: 20px; }
+      .fc-card-text { margin-top: 24px; padding: 0; font-size: 17px; color: #F4F7FB; }
+      .fc-disclaimer { margin-top: 20px; font-size: 12px; }
+      .fc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .fc-card { min-height: 110px; justify-content: center; align-items: center; padding: 20px; text-align: center; cursor: pointer; background: rgba(26,35,64,.75); }
+      .fc-card.is-active { border-color: #9B7CFF; background: linear-gradient(135deg, rgba(109,94,245,.45), rgba(26,35,64,.9)); box-shadow: inset 0 -4px #9B7CFF; }
+      .fc-card.is-active:hover, .fc-card.is-active:focus-visible { box-shadow: inset 0 -4px #9B7CFF, 0 0 28px rgba(155,124,255,.28); }
+      .fc-card:focus-visible { outline: 2px solid #C6B8FF; outline-offset: 3px; }
+      .fc-card-title { padding: 0; font-family: inherit; font-size: clamp(1.15rem, 2vw, 1.6rem); font-weight: 900; }
+      @media (max-width: 767px) { .fc-wrap { grid-template-columns: 1fr; } }
+      .agency-heading { margin-top: 18px; font-size: clamp(2.2rem, 4.7vw, 3.6rem); font-weight: 900; line-height: 1.08; }
+      .agency-subtitle { margin-top: 14px; color: #B7C0D8; }
+      .agency-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 48px; align-items: stretch; }
+      .agency-card { grid-column: span 3; min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(183,192,216,.2); border-radius: 22px; background: rgba(26,35,64,.9); transition: border-color .3s ease, box-shadow .3s ease; }
+      .agency-card:hover, .agency-card:focus-within { border-color: rgba(155,124,255,.7); box-shadow: 0 0 28px rgba(155,124,255,.28); }
+      @media (prefers-reduced-motion: reduce) { .agency-card { transition: none; } }
+      .agency-card-life { grid-column: span 4; }
+      .agency-card-annuities { grid-column: span 2; }
+      .agency-card-content { flex: 1; padding: 24px; }
+      .agency-card-content h3 { font-size: 1.3rem; font-weight: 900; line-height: 1.2; }
+      .agency-card-content > p { margin-top: 8px; color: #B7C0D8; font-size: 14px; line-height: 1.5; }
+      .agency-card-action { display: inline-block; margin-top: 18px; color: #C6B8FF; font-weight: 800; font-size: 14px; text-align: left; }
+      .agency-card-action:hover, .agency-facts a:hover, .agency-facts button:hover { color: white; }
+      .agency-card-action:focus-visible, .agency-facts summary:focus-visible, .agency-facts a:focus-visible, .agency-facts button:focus-visible { outline: 2px solid #C6B8FF; outline-offset: 3px; }
+      .agency-card-photo { position: relative; height: 190px; overflow: hidden; }
+      .agency-card-photo img { width: 100%; height: 100%; object-fit: cover; }
+      .agency-facts { margin-top: 16px; color: #B7C0D8; font-size: 13px; line-height: 1.6; }
+      .agency-facts summary { cursor: pointer; }
+      .agency-facts ul { display: grid; gap: 10px; margin: 12px 0; }
+      .agency-facts strong { color: #C6B8FF; }
+      .agency-facts a, .agency-facts button { display: block; margin-top: 8px; color: #C6B8FF; text-align: left; }
+      .agency-inflation { margin-top: 20px; padding: 16px; border: 1px solid rgba(183,192,216,.2); border-radius: 14px; background: rgba(5,8,22,.75); }
+      .agency-inflation label { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #B7C0D8; font-size: 13px; }
+      .agency-inflation strong { color: #C6B8FF; font-size: 1.4rem; }
+      .agency-inflation input { width: 100%; margin-top: 12px; accent-color: #9B7CFF; }
+      .agency-calculator { margin-top: 24px; }
+      @media (max-width: 767px) { .agency-card, .agency-card-life, .agency-card-annuities { grid-column: 1 / -1; } .agency-grid { margin-top: 32px; } }
+      .app-showcase { position: relative; overflow: hidden; padding: clamp(5rem, 9vw, 8rem) 1.25rem; color: #F4F7FB; background: radial-gradient(ellipse at 75% 48%, rgba(109,94,245,.25), transparent 44%), #050816; }
+      .app-showcase-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(3rem, 7vw, 7rem); max-width: 1100px; margin: 0 auto; }
+      .app-showcase-eyebrow { color: #C6B8FF; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+      .app-showcase-copy h2 { margin-top: 18px; font-size: clamp(2.4rem, 4.5vw, 3.8rem); font-weight: 900; line-height: 1.06; }
+      .app-showcase-intro { max-width: 400px; margin-top: 20px; color: #B7C0D8; font-size: 16px; line-height: 1.7; }
+      .app-showcase-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 11px 18px; border: 1px solid rgba(198,184,255,.4); border-radius: 999px; background: rgba(26,35,64,.75); color: #C6B8FF; font-size: 14px; font-weight: 800; transition: border-color .2s, box-shadow .2s; }
+      .app-showcase-link > span:first-child { width: 7px; height: 7px; border-radius: 50%; background: #9B7CFF; box-shadow: 0 0 10px #9B7CFF; }
+      .app-showcase-link:hover { border-color: #C6B8FF; box-shadow: 0 0 22px rgba(155,124,255,.3); }
+      .app-showcase-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 24px; margin-top: 32px; }
+      .app-showcase-features a { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid rgba(183,192,216,.25); color: #B7C0D8; font-size: 13px; line-height: 1.45; }
+      .app-showcase-features strong { color: #F4F7FB; font-size: 14px; }
+      .app-showcase-features strong span { color: #9B7CFF; }
+      .app-showcase-features a:hover strong { color: #C6B8FF; }
+      .app-showcase a:focus-visible { outline: 2px solid #C6B8FF; outline-offset: 4px; }
+      .app-phone-stage { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; perspective: 1000px; }
+      .app-phone { position: relative; width: 278px; height: 548px; padding: 10px; border: 1px solid rgba(198,184,255,.45); border-radius: 42px; background: linear-gradient(110deg, #7776aa, #292e59 13%, #4b4d7f 87%, #8583b4); box-shadow: 12px 20px 36px rgba(0,0,0,.5), 3px 1px 0 #73739f, 0 0 70px rgba(109,94,245,.2); transform-style: preserve-3d; animation: app-phone-float 7s ease-in-out infinite; }
+      .app-phone::after { content: ""; position: absolute; top: 105px; right: -5px; width: 4px; height: 58px; border-radius: 0 3px 3px 0; background: linear-gradient(#aaa9d4, #35375e); }
+      .app-phone-screen { height: 100%; overflow: hidden; padding: 10px 12px 8px; border: 1px solid rgba(155,124,255,.15); border-radius: 33px; background: linear-gradient(160deg, #09112b, #050816 85%); color: #F4F7FB; }
+      .app-phone-status { position: relative; display: flex; align-items: center; justify-content: space-between; height: 18px; font-size: 8px; font-weight: 800; }
+      .app-phone-notch { position: absolute; left: 50%; top: -3px; width: 64px; height: 15px; border-radius: 20px; background: #02030a; transform: translateX(-50%); }
+      .app-phone-address { margin: 8px 8px 13px; padding: 5px; border-radius: 999px; background: #111a36; color: #B7C0D8; text-align: center; font-size: 8px; }
+      .app-phone-heading { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 9px; }
+      .app-phone-heading strong { font-size: 16px; }
+      .app-phone-heading span { color: #9B7CFF; font-size: 8px; font-weight: 800; }
+      .app-phone-tile { min-width: 0; padding: 10px; border-radius: 13px; background: #111a36; }
+      .app-phone-tile > span { display: block; color: #B7C0D8; font-size: 8px; line-height: 1.3; }
+      .app-phone-coverage > strong { display: block; margin-top: 3px; font-size: 25px; line-height: 1.2; }
+      .app-phone-bars { display: flex; gap: 3px; height: 7px; margin-top: 8px; }
+      .app-phone-bars i { flex: 5; border-radius: 9px; background: #7564f9; }
+      .app-phone-bars i:nth-child(2) { flex: 2; background: #9B7CFF; }
+      .app-phone-bars i:nth-child(3) { flex: 1.5; background: #C6B8FF; }
+      .app-phone-bar-labels { display: flex; justify-content: space-between; margin-top: 4px; color: #B7C0D8; font-size: 7px; }
+      .app-phone-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+      .app-phone-tiles .app-phone-tile { min-height: 116px; }
+      .app-phone-ring { display: grid; width: 65px; height: 65px; place-items: center; margin: 10px auto 0; border-radius: 50%; background: radial-gradient(closest-side, #111a36 78%, transparent 80%), conic-gradient(#B5A5FF 57%, #34405e 0); }
+      .app-phone-ring strong { font-size: 13px; }
+      .app-phone-inflation strong { display: block; margin-top: 8px; font-size: 19px; line-height: 1; }
+      .app-phone-inflation svg { width: 100%; height: 44px; margin-top: 6px; }
+      .app-phone-digital { margin-top: 7px; }
+      .app-phone-digital > div { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; }
+      .app-phone-digital strong { white-space: nowrap; font-size: 11px; }
+      .app-phone-digital svg { width: 75px; height: 24px; }
+      .app-phone-button { margin-top: 9px; padding: 9px; border-radius: 999px; background: linear-gradient(90deg, #6D5EF5, #9B7CFF); color: white; text-align: center; font-size: 10px; font-weight: 800; }
+      .app-phone-nav { display: flex; justify-content: space-between; margin: 14px 3px 0; color: #B7C0D8; font-size: 7px; }
+      .app-phone-home { width: 52px; height: 3px; margin: 10px auto 0; border-radius: 4px; background: rgba(244,247,251,.55); }
+      .app-phone-caption { max-width: 320px; margin-top: 30px; color: #B7C0D8; text-align: center; font-size: 12px; line-height: 1.5; }
+      @keyframes app-phone-float { 0%, 100% { transform: rotateY(-12deg) rotateX(4deg) rotateZ(-4deg) translateY(0); } 50% { transform: rotateY(-5deg) rotateX(1deg) rotateZ(-2deg) translateY(-12px); } }
+      @media (max-width: 767px) { .app-showcase-wrap { grid-template-columns: 1fr; gap: 56px; } .app-phone-stage { padding: 0 10px; } }
+      @media (prefers-reduced-motion: reduce) { .app-phone { animation: none; transform: rotateY(-8deg) rotateZ(-3deg); } .app-showcase-link { transition: none; } }
+      .quote-section { position: relative; overflow: hidden; padding: clamp(4rem, 8vw, 7rem) 1.25rem; color: #F4F7FB; background: radial-gradient(ellipse at 75% 45%, rgba(109,94,245,.18), transparent 60%), #050816; }
+      .quote-wrap { position: relative; max-width: 1100px; margin: 0 auto; }
+      .quote-heading-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+      .quote-eyebrow, .quote-topic { color: #C6B8FF; font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+      .quote-heading-row h2 { margin-top: 12px; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; line-height: 1.1; }
+      .quote-pause { padding: 10px 16px; border: 1px solid rgba(198,184,255,.4); border-radius: 999px; color: #C6B8FF; font-size: 13px; font-weight: 700; }
+      .quote-viewport { margin-top: 36px; overflow: hidden; }
+      .quote-viewport.is-paused { overflow-x: auto; }
+      .quote-track { display: flex; width: max-content; animation: quote-scroll 22s linear infinite; }
+      .quote-viewport.is-paused .quote-track { animation-play-state: paused; }
+      @media (hover: hover) { .quote-viewport:hover .quote-track { animation-play-state: paused; } }
+      .quote-group { display: flex; gap: 20px; padding-right: 20px; }
+      .quote-card { display: flex; flex-direction: column; width: min(80vw, 360px); min-height: 250px; padding: 28px; border: 1px solid rgba(183,192,216,.2); border-radius: 20px; background: linear-gradient(125deg, rgba(26,35,64,.94), rgba(17,12,43,.92)); }
+      .quote-card blockquote { flex: 1; margin: 18px 0 24px; font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 800; line-height: 1.45; }
+      .quote-author { font-weight: 800; }
+      .quote-citation { margin-top: 8px; color: #B7C0D8; font-size: 12px; }
+      .quote-sources { margin-top: 20px; color: #B7C0D8; font-size: 13px; }
+      .quote-sources summary { width: fit-content; cursor: pointer; color: #C6B8FF; }
+      .quote-sources ul { display: grid; gap: 8px; margin-top: 12px; }
+      .quote-sources a { text-decoration: underline; text-underline-offset: 3px; }
+      .quote-pause:hover { border-color: #C6B8FF; background: rgba(109,94,245,.25); }
+      .quote-section button:focus-visible, .quote-viewport:focus-visible, .quote-sources summary:focus-visible, .quote-sources a:focus-visible { outline: 2px solid #C6B8FF; outline-offset: 4px; }
+      @keyframes quote-scroll { to { transform: translateX(-50%); } }
       .fourcs-sky { position: relative; background: #050816; }
       .fourcs-sky-bg { position: absolute; inset: 0; pointer-events: none; }
       .fourcs-sky-bg > .calo-fin, .fourcs-sky-bg > .calo-fin > section, .fourcs-sky-bg .calo-fin > section[style] { height: 100% !important; min-height: 0 !important; }

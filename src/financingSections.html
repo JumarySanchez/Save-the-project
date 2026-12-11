@@ -68,6 +68,22 @@
 #resources .lib-lead .lib-media,#resources .lib-thumb .lib-media,#resources .lib-arrow{transition:none}
 #resources .lib-lead:hover .lib-media,#resources .lib-tile:hover .lib-media,#resources .lib-tile:hover .lib-arrow,#resources .lib-tile:focus-visible .lib-arrow{transform:none}
 }
+#resources .lib-wrap{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0, 1fr);column-gap:clamp(48px,8vw,120px);align-items:start}
+#resources .lib-head{grid-column:1;grid-row:1 / span 2;display:block;margin:0}
+#resources .lib-title{font-family:inherit;font-size:clamp(34px,4vw,52px);font-weight:900;line-height:1.08}
+#resources .lib-note{margin-top:20px;font-size:16px}
+#resources .lib-lead,#resources .lib-tile{position:relative;display:block;width:auto;aspect-ratio:auto;margin:0;padding:24px 56px 24px 0;border:0;border-top:1px solid rgba(183,192,216,.25);border-radius:0;background:transparent;box-shadow:none}
+#resources .lib-lead:after{display:none}
+#resources .lib-lead .lib-media,#resources .lib-thumb,#resources .lib-lead-copy,#resources .lib-btn{display:none}
+#resources .lib-lead-text{position:static;display:block;width:auto;padding:0;background:transparent}
+#resources .lib-grid{display:block}
+#resources .lib-tile:nth-child(even){margin-top:0}
+#resources .lib-tile:last-child{border-bottom:1px solid rgba(183,192,216,.25)}
+#resources .lib-cat{font-size:11px;letter-spacing:.04em;text-transform:none;color:#9B7CFF}
+#resources .lib-lead-title,#resources .lib-tile-title{margin:8px 0 0;font-family:inherit;font-size:clamp(18px,1.8vw,22px);font-weight:800;line-height:1.2}
+#resources .lib-arrow{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px}
+#resources .lib-lead:hover .lib-arrow,#resources .lib-tile:hover .lib-arrow,#resources .lib-tile:focus-visible .lib-arrow{transform:translateY(-50%);background:#6D5EF5;border-color:#6D5EF5;color:#fff}
+@media (max-width:760px){#resources .lib-wrap{grid-template-columns:minmax(0,1fr);gap:0}#resources .lib-head{grid-column:auto;grid-row:auto;margin-bottom:32px}}
 </style>
 <div class="lib-wrap">
 <header class="lib-head">
@@ -78,32 +94,28 @@
 <p class="lib-note">Plain-language articles, with linked sources.</p>
 </header>
 <a class="lib-lead" href="/articles/life-insurance-family-protection">
-<div class="lib-media"><img src="__LIFE_INSURANCE_ARTICLE_IMG__" alt="Life insurance policy beside a framed family portrait, representing family financial protection"><span class="lib-featured">Featured article</span></div>
 <div class="lib-lead-text">
 <span class="lib-cat">Start here · Life insurance</span>
 <h3 class="lib-lead-title">What happens to my family when I pass away?</h3>
+<span class="lib-arrow" aria-hidden="true">→</span>
 <p class="lib-lead-copy">The policy, beneficiary and coverage details most families only learn about when it is too late.</p>
 <span class="lib-btn">Read the article <span aria-hidden="true">→</span></span>
 </div>
 </a>
 <div class="lib-grid">
 <a class="lib-tile" href="/articles/medical-costs">
-<div class="lib-thumb"><div class="lib-media"><img src="__HEALTH_CRISIS_ARTICLE_IMG__" alt="Heart monitor and stethoscope beside a medical chart, representing healthcare costs and financial planning"></div></div>
 <span class="lib-cat">Protecting your family</span>
 <div class="lib-tile-row"><h3 class="lib-tile-title">What if a health crisis became your family's financial crisis?</h3><span class="lib-arrow" aria-hidden="true">→</span></div>
 </a>
 <a class="lib-tile" href="/articles/emergency-fund">
-<div class="lib-thumb"><div class="lib-media"><img src="__RETIREMENT_ARTICLE_IMG__" alt="Hourglass beside a calendar, illustrating retirement planning and saving for the future"></div></div>
 <span class="lib-cat">Retirement and the future</span>
 <div class="lib-tile-row"><h3 class="lib-tile-title">Could you cover six months of life if income stopped tomorrow?</h3><span class="lib-arrow" aria-hidden="true">→</span></div>
 </a>
 <a class="lib-tile" href="/articles/home-affordability">
-<div class="lib-thumb"><div class="lib-media"><img src="__HOME_AFFORDABILITY_ARTICLE_IMG__" alt="Model home and keys on property plans, illustrating home affordability and mortgage planning"></div></div>
 <span class="lib-cat">Your home</span>
 <div class="lib-tile-row"><h3 class="lib-tile-title">Can you really afford the home you're dreaming of?</h3><span class="lib-arrow" aria-hidden="true">→</span></div>
 </a>
 <a class="lib-tile" href="/articles/business-funding">
-<div class="lib-thumb"><div class="lib-media"><img src="__BUSINESS_FUNDING_ARTICLE_IMG__" alt="Laptop displaying a rising growth chart, illustrating small business funding and business growth"></div></div>
 <span class="lib-cat">Business funding</span>
 <div class="lib-tile-row"><h3 class="lib-tile-title">What could your business become with the right funding?</h3><span class="lib-arrow" aria-hidden="true">→</span></div>
 </a>
@@ -126,7 +138,7 @@
 <footer style="padding:72px 48px 32px;border-top:1px solid rgba(183,192,216,.12);background:#03050f;font-size:14px;color:#B7C0D8">
 <div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:64px">
 <div style="flex:1 1 280px;max-width:320px">
-<div style="display:flex;align-items:center;gap:10px"><img src="__LOGO_IMG__" alt="Calo Capital insurance and financial planning logo" style="height:84px;width:auto;flex:none;object-fit:contain;margin:-12px 0 0 -11px"></div>
+<div style="display:flex;align-items:center;gap:10px"><img src="__LOGO_IMG__" alt="Calo Capital insurance and financial planning logo" style="height:84px;width:auto;flex:none;object-fit:contain;margin:-12px 0 0 -11px;filter:brightness(0) invert(1)"></div>
 <p style="margin:24px 0 32px;font-size:17px;color:#F4F7FB">Independent insurance agency<br>in Nashville, Tennessee.</p>
 <div style="height:1px;background:rgba(183,192,216,.3);margin:12px 0 16px"></div>
 <p style="margin:32px 0 0">159 4th Avenue North, Suite 200<br>Nashville, TN 37219<br>Mon to Fri, 9AM to 5PM<br><a href="tel:+19174009543" style="text-decoration:underline">917-400-9543</a><br><a href="mailto:questions@calocapital.io" style="text-decoration:underline">questions@calocapital.io</a></p>
