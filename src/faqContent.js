@@ -1,3 +1,10 @@
+export const photoCredits = {
+  life: { section: "Life insurance", name: "Kampus Production", url: "https://www.pexels.com/photo/a-happy-family-smiling-together-6249951/" },
+  annuities: { section: "Fixed annuities", name: "Vitaly Gariev", url: "https://www.pexels.com/photo/senior-couple-managing-household-finances-indoors-39191075/" },
+  business: { section: "Debt payoff", name: "Mikhail Nilov", url: "https://www.pexels.com/photo/woman-budgeting-her-bills-6962992/" },
+  digital: { section: "Inflation", name: "Miguel Á. Padriñán", url: "https://www.pexels.com/photo/coins-inside-jar-585292/" },
+};
+
 export const faqGroups = [
   {
     title: "About CaloCapital",
@@ -6,6 +13,11 @@ export const faqGroups = [
       ["Is CaloCapital a lender?", "No. We are an independent insurance agency and guide. We do not make credit decisions or lend money ourselves. Lenders set their own rates, fees and terms, and we do not guarantee approval or any offer."],
       ["Are you a registered investment advisor or broker-dealer?", "No. CaloCapital is not a broker-dealer or registered investment adviser. Our content and conversations are educational and are not investment, legal, tax, accounting or insurance advice."],
       ["Where is CaloCapital located and how do I reach you?", "We are at 159 4th Avenue North, Suite 200, Nashville, TN 37219. You can call 917-400-9543 or email questions@calocapital.io, Monday to Friday, 9:00 AM to 5:00 PM."],
+      [
+        "Who created the photos in the planning section?",
+        `Our photos are from Pexels: ${Object.values(photoCredits).map(({ section, name }) => `${section}: ${name}`).join("; ")}.`,
+        Object.values(photoCredits),
+      ],
     ],
   },
   {

@@ -5,7 +5,7 @@ import "./ArticleDetail.css";
 import FinancingSections, { AGENCY_BG } from "./FinancingSections.jsx";
 import Starfield from "./Starfield.jsx";
 import { LEGAL_UPDATED, privacyIntro, privacySections, termsIntro, termsSections } from "./legalContent.js";
-import { faqGroups } from "./faqContent.js";
+import { faqGroups, photoCredits } from "./faqContent.js";
 import { DISCLOSURE, SITE_NAME, SITE_ADDRESS, SITE_PHONE, SITE_EMAIL, getRouteMeta, getRouteSchemas } from "./seo.js";
 import logoPng from "../public/Calo_purple_mark.png";
 import agencyFamilyPhoto from "../assets/agency-family-pexels.jpg";
@@ -603,7 +603,6 @@ const NAV_ITEMS = [
   { label: "Home", section: "home" },
   { label: "Coverage", section: "agency" },
   { label: "Our Approach", section: "four-cs" },
-  { label: "Financing options", href: "/financing" },
   { label: "Crypto Markets", section: "crypto-markets" },
   { label: "Library", section: "resources" },
   { label: "Contact", page: "Contact" },
@@ -775,8 +774,6 @@ const SERVICE_TABS = [
     id: "life",
     photo: agencyFamilyPhoto,
     photoAlt: "Parents smiling with their young child at home, representing life insurance and family financial protection",
-    photoCredit: "Kampus Production / Pexels",
-    photoCreditUrl: "https://www.pexels.com/photo/a-happy-family-smiling-together-6249951/",
     title: "Life Insurance",
     heading: "If you weren't here tomorrow, would your family be protected?",
     href: "https://www.investopedia.com/terms/l/lifeinsurance.asp",
@@ -793,8 +790,6 @@ const SERVICE_TABS = [
     id: "annuities",
     photo: agencyRetirementPhoto,
     photoAlt: "Retired couple reviewing household finances while planning retirement income",
-    photoCredit: "Vitaly Gariev / Pexels",
-    photoCreditUrl: "https://www.pexels.com/photo/senior-couple-managing-household-finances-indoors-39191075/",
     title: "Fixed Annuities",
     heading: "What will you be able to count on, every month?",
     href: "https://www.investor.gov/introduction-investing/investing-basics/investment-products/annuities",
@@ -811,8 +806,6 @@ const SERVICE_TABS = [
     id: "business",
     photo: agencyDebtPhoto,
     photoAlt: "Woman using a calculator to manage household bills and plan debt repayment",
-    photoCredit: "Mikhail Nilov / Pexels",
-    photoCreditUrl: "https://www.pexels.com/photo/woman-budgeting-her-bills-6962992/",
     title: "Debt Payoff",
     heading: "Which debt is really holding you back?",
     href: "https://app.calocapital.io/#/debt",
@@ -828,8 +821,6 @@ const SERVICE_TABS = [
     id: "digital",
     photo: agencyInflationPhoto,
     photoAlt: "Jar of coins on a wooden table, illustrating inflation and its impact on savings",
-    photoCredit: "Miguel Á. Padriñán / Pexels",
-    photoCreditUrl: "https://www.pexels.com/photo/coins-inside-jar-585292/",
     title: "Inflation",
     heading: "Is inflation quietly shrinking your savings?",
     href: "https://app.calocapital.io/#/inflation",
@@ -859,7 +850,6 @@ function AgencyIntro({ navigate }) {
   return (
     <section id="agency" className="agency-intro bg-[#050816] px-5 py-20 text-[#F4F7FB]" style={{ "--agency-bg-image": `url(${AGENCY_BG})` }}>
       <div className="mx-auto w-full max-w-[min(1100px,94vw)]">
-        <p className="text-xs font-black uppercase tracking-[0.3em] text-[#9B7CFF]">Protection &amp; Financial Planning</p>
         <h2 className="agency-heading">One plan for everything your money does.</h2>
         <p className="agency-subtitle">Start anywhere. Each tool takes a minute.</p>
         <div className="agency-grid">
@@ -888,8 +878,7 @@ function AgencyIntro({ navigate }) {
                 </details>
               </div>
               <div className="agency-card-photo">
-                <img src={card.photo} alt={card.photoAlt} />
-                <a className="agency-photo-credit" href={card.photoCreditUrl} target="_blank" rel="noopener noreferrer">Photo: {card.photoCredit}</a>
+                <img src={card.photo} alt={`${card.photoAlt}. Photo by ${photoCredits[card.id].name} / Pexels.`} />
               </div>
             </article>
           ))}
@@ -1175,7 +1164,6 @@ function QuoteCarousel() {
       <div className="quote-wrap">
         <div className="quote-heading-row">
           <div>
-            <p className="quote-eyebrow">Perspective for your journey</p>
             <h2 id="quote-heading">Wisdom worth sharing.</h2>
           </div>
           <button type="button" className="quote-pause" onClick={() => setPlaying((current) => !current)}>{playing ? "Pause quotes" : "Play quotes"}</button>
@@ -1213,11 +1201,24 @@ function AppShowcase() {
     ["Debt and inflation", "Plan your next move", "https://app.calocapital.io/#/tools"],
   ];
 
+  function tiltPhone(event) {
+    if (event.pointerType === "touch") return;
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (event.clientX - left) / width * 2 - 1));
+    const y = Math.max(-1, Math.min(1, (event.clientY - top) / height * 2 - 1));
+    event.currentTarget.style.setProperty("--phone-tilt-x", `${-y * 12}deg`);
+    event.currentTarget.style.setProperty("--phone-tilt-y", `${x * 12}deg`);
+  }
+
+  function resetPhone(event) {
+    event.currentTarget.style.removeProperty("--phone-tilt-x");
+    event.currentTarget.style.removeProperty("--phone-tilt-y");
+  }
+
   return (
     <section className="app-showcase" aria-labelledby="app-showcase-heading">
       <div className="app-showcase-wrap">
         <div className="app-showcase-copy">
-          <p className="app-showcase-eyebrow">Calo Capital, wherever you are</p>
           <h2 id="app-showcase-heading">Your plan lives<br />in the Calo app.</h2>
           <p className="app-showcase-intro">Explore quotes and financial calculators on your phone or computer.</p>
           <a className="app-showcase-link" href="https://app.calocapital.io/" target="_blank" rel="noopener noreferrer">
@@ -1233,35 +1234,44 @@ function AppShowcase() {
           </div>
         </div>
         <div className="app-phone-stage">
-          <div className="app-phone" aria-hidden="true">
-            <div className="app-phone-screen">
-              <div className="app-phone-status"><span>9:41</span><span className="app-phone-notch" /><span>● ▰</span></div>
-              <div className="app-phone-address">app.calocapital.io</div>
-              <div className="app-phone-heading"><strong>Your plan</strong><span>CALO CAPITAL</span></div>
-              <div className="app-phone-tile app-phone-coverage">
-                <span>Coverage your family may need</span>
-                <strong>$980,000</strong>
-                <div className="app-phone-bars"><i /><i /><i /></div>
-                <div className="app-phone-bar-labels"><span>Income</span><span>Debts</span><span>Covered</span></div>
-              </div>
-              <div className="app-phone-tiles">
-                <div className="app-phone-tile">
-                  <span>Retirement</span>
-                  <div className="app-phone-ring"><strong>57%</strong></div>
+          <div className="app-phone-interaction" aria-hidden="true" onPointerMove={tiltPhone} onPointerLeave={resetPhone} onPointerCancel={resetPhone}>
+            <div className="app-phone-tilt">
+              <div className="app-phone">
+                <div className="app-phone-back" />
+                <div className="app-phone-side app-phone-side-left" />
+                <div className="app-phone-side app-phone-side-right" />
+                <div className="app-phone-edge app-phone-edge-top" />
+                <div className="app-phone-edge app-phone-edge-bottom" />
+                <div className="app-phone-screen">
+                  <div className="app-phone-status"><span>9:41</span><span className="app-phone-notch" /><span>● ▰</span></div>
+                  <div className="app-phone-address">app.calocapital.io</div>
+                  <div className="app-phone-heading"><strong>Your plan</strong><span>CALO CAPITAL</span></div>
+                  <div className="app-phone-tile app-phone-coverage">
+                    <span>Coverage your family may need</span>
+                    <strong>$980,000</strong>
+                    <div className="app-phone-bars"><i /><i /><i /></div>
+                    <div className="app-phone-bar-labels"><span>Income</span><span>Debts</span><span>Covered</span></div>
+                  </div>
+                  <div className="app-phone-tiles">
+                    <div className="app-phone-tile">
+                      <span>Retirement</span>
+                      <div className="app-phone-ring"><strong>57%</strong></div>
+                    </div>
+                    <div className="app-phone-tile app-phone-inflation">
+                      <span>$100 in 24 years</span>
+                      <strong>$203</strong>
+                      <svg viewBox="0 0 100 50" fill="none"><path d="M4 45 Q50 27 96 4" stroke="#C6B8FF" strokeWidth="2.5" /></svg>
+                    </div>
+                  </div>
+                  <div className="app-phone-tile app-phone-digital">
+                    <span>Explore your options</span>
+                    <div><strong>Financial tools</strong><svg viewBox="0 0 100 28" fill="none"><path d="M2 23 L18 17 L30 19 L44 10 L56 13 L72 5 L84 8 L98 2" stroke="#9B7CFF" strokeWidth="2.5" /></svg></div>
+                  </div>
+                  <div className="app-phone-button">Explore the app</div>
+                  <div className="app-phone-nav"><span>Protect</span><span>Save</span><span>Retire</span><span>Plan</span></div>
+                  <div className="app-phone-home" />
                 </div>
-                <div className="app-phone-tile app-phone-inflation">
-                  <span>$100 in 24 years</span>
-                  <strong>$203</strong>
-                  <svg viewBox="0 0 100 50" fill="none"><path d="M4 45 Q50 27 96 4" stroke="#C6B8FF" strokeWidth="2.5" /></svg>
-                </div>
               </div>
-              <div className="app-phone-tile app-phone-digital">
-                <span>Explore your options</span>
-                <div><strong>Financial tools</strong><svg viewBox="0 0 100 28" fill="none"><path d="M2 23 L18 17 L30 19 L44 10 L56 13 L72 5 L84 8 L98 2" stroke="#9B7CFF" strokeWidth="2.5" /></svg></div>
-              </div>
-              <div className="app-phone-button">Explore the app</div>
-              <div className="app-phone-nav"><span>Protect</span><span>Save</span><span>Retire</span><span>Plan</span></div>
-              <div className="app-phone-home" />
             </div>
           </div>
           <p className="app-phone-caption">Illustrative preview. Figures are examples, not personal results.</p>
@@ -1481,13 +1491,18 @@ function FaqsPage() {
             <div key={group.title}>
               <h2 className="border-t border-[#C6B8FF66] pt-7 text-2xl font-black text-[#F4F7FB]">{group.title}</h2>
               <div className="mt-5 space-y-3">
-                {group.items.map(([question, answer]) => (
+                {group.items.map(([question, answer, credits]) => (
                   <details key={question} className="group rounded-2xl border border-[#B7C0D8]/20 bg-[#1A2340]/55 px-6 py-4">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-[#F4F7FB] [&::-webkit-details-marker]:hidden">
                       {question}
                       <span aria-hidden="true" className="text-2xl text-[#C6B8FF] transition group-open:rotate-45">+</span>
                     </summary>
                     <p className="mt-3 text-[17px] leading-[1.7] text-[#B7C0D8]">{linkifyText(answer)}</p>
+                    {credits && (
+                      <ul className="mt-3 space-y-1 text-[17px] text-[#C6B8FF]">
+                        {credits.map(({ section, url }) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="underline">{section} photo ↗</a></li>)}
+                      </ul>
+                    )}
                   </details>
                 ))}
               </div>
@@ -1536,7 +1551,6 @@ function GlobalStyles() {
       .agency-photo { position: relative; min-height: 560px; border-radius: 200px 0 160px 0; overflow: hidden; border: 1px solid rgba(183,192,216,.2); background: radial-gradient(circle at 50% 40%, #6D5EF5 0%, #2A2170 55%, #0B0F24 100%); display: flex; align-items: flex-end; }
       .agency-photo-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
       .agency-photo::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(109,94,245,.32), rgba(109,94,245,.4) 60%, rgba(5,8,22,.58)); pointer-events: none; }
-      .agency-photo-credit { position: absolute; z-index: 2; right: 12px; bottom: 10px; padding: 3px 7px; border-radius: 4px; background: rgba(5,8,22,.62); color: #fff; font-size: 9px; font-weight: 300; line-height: 1.4; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
       .agency-photo-copy { position: relative; padding: 40px 44px 44px; }
       @media (max-width: 767px) { .agency-photo { min-height: 0; aspect-ratio: 16 / 10; max-height: 240px; border-radius: 56px 0 44px 0; } .agency-photo-copy { padding: 28px 24px 30px; } }
       .agency-dot { height: 10px; width: 10px; padding: 0; border: 0; border-radius: 999px; background: rgba(183,192,216,.4); cursor: pointer; transition: width .25s, background-color .25s; }
@@ -1623,7 +1637,7 @@ function GlobalStyles() {
       .fc-card:focus-visible { outline: 2px solid #C6B8FF; outline-offset: 3px; }
       .fc-card-title { padding: 0; font-family: inherit; font-size: clamp(1.15rem, 2vw, 1.6rem); font-weight: 900; }
       @media (max-width: 767px) { .fc-wrap { grid-template-columns: 1fr; } }
-      .agency-heading { margin-top: 18px; font-size: clamp(2.2rem, 4.7vw, 3.6rem); font-weight: 900; line-height: 1.08; }
+      .agency-heading { font-size: clamp(2.2rem, 4.7vw, 3.6rem); font-weight: 900; line-height: 1.08; }
       .agency-subtitle { margin-top: 14px; color: #B7C0D8; }
       .agency-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 48px; align-items: stretch; }
       .agency-card { grid-column: span 3; min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(183,192,216,.2); border-radius: 22px; background: rgba(26,35,64,.9); transition: border-color .3s ease, box-shadow .3s ease; }
@@ -1652,8 +1666,7 @@ function GlobalStyles() {
       @media (max-width: 767px) { .agency-card, .agency-card-life, .agency-card-annuities { grid-column: 1 / -1; } .agency-grid { margin-top: 32px; } }
       .app-showcase { position: relative; overflow: hidden; padding: clamp(5rem, 9vw, 8rem) 1.25rem; color: #F4F7FB; background: radial-gradient(ellipse at 75% 48%, rgba(109,94,245,.25), transparent 44%), #050816; }
       .app-showcase-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(3rem, 7vw, 7rem); max-width: 1100px; margin: 0 auto; }
-      .app-showcase-eyebrow { color: #C6B8FF; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-      .app-showcase-copy h2 { margin-top: 18px; font-size: clamp(2.4rem, 4.5vw, 3.8rem); font-weight: 900; line-height: 1.06; }
+      .app-showcase-copy h2 { font-size: clamp(2.4rem, 4.5vw, 3.8rem); font-weight: 900; line-height: 1.06; }
       .app-showcase-intro { max-width: 400px; margin-top: 20px; color: #B7C0D8; font-size: 16px; line-height: 1.7; }
       .app-showcase-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 11px 18px; border: 1px solid rgba(198,184,255,.4); border-radius: 999px; background: rgba(26,35,64,.75); color: #C6B8FF; font-size: 14px; font-weight: 800; transition: border-color .2s, box-shadow .2s; }
       .app-showcase-link > span:first-child { width: 7px; height: 7px; border-radius: 50%; background: #9B7CFF; box-shadow: 0 0 10px #9B7CFF; }
@@ -1665,9 +1678,18 @@ function GlobalStyles() {
       .app-showcase-features a:hover strong { color: #C6B8FF; }
       .app-showcase a:focus-visible { outline: 2px solid #C6B8FF; outline-offset: 4px; }
       .app-phone-stage { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; perspective: 1000px; }
+      .app-phone-interaction { width: 278px; height: 548px; }
+      .app-phone-tilt { transform: rotateX(var(--phone-tilt-x, 0deg)) rotateY(var(--phone-tilt-y, 0deg)); transform-style: preserve-3d; transition: transform .2s ease-out; }
       .app-phone { position: relative; width: 278px; height: 548px; padding: 10px; border: 1px solid rgba(198,184,255,.45); border-radius: 42px; background: linear-gradient(110deg, #7776aa, #292e59 13%, #4b4d7f 87%, #8583b4); box-shadow: 12px 20px 36px rgba(0,0,0,.5), 3px 1px 0 #73739f, 0 0 70px rgba(109,94,245,.2); transform-style: preserve-3d; animation: app-phone-float 7s ease-in-out infinite; }
       .app-phone::after { content: ""; position: absolute; top: 105px; right: -5px; width: 4px; height: 58px; border-radius: 0 3px 3px 0; background: linear-gradient(#aaa9d4, #35375e); }
-      .app-phone-screen { height: 100%; overflow: hidden; padding: 10px 12px 8px; border: 1px solid rgba(155,124,255,.15); border-radius: 33px; background: linear-gradient(160deg, #09112b, #050816 85%); color: #F4F7FB; }
+      .app-phone-back { position: absolute; inset: 0; border: 1px solid #9391c0; border-radius: 42px; background: linear-gradient(120deg, #636493, #252a50 45%, #7778a7); transform: translateZ(-26px); }
+      .app-phone-side { position: absolute; top: 36px; bottom: 36px; width: 26px; background: linear-gradient(90deg, #272b51, #8b8cb9 45%, #44496f 75%, #a4a2cf); }
+      .app-phone-side-left { left: 0; transform-origin: left center; transform: rotateY(90deg); }
+      .app-phone-side-right { right: 0; transform-origin: right center; transform: rotateY(-90deg); }
+      .app-phone-edge { position: absolute; left: 36px; right: 36px; height: 26px; background: linear-gradient(#8d8db9, #34395f 55%, #777aa8); }
+      .app-phone-edge-top { top: 0; transform-origin: center top; transform: rotateX(-90deg); }
+      .app-phone-edge-bottom { bottom: 0; transform-origin: center bottom; transform: rotateX(90deg); }
+      .app-phone-screen { position: relative; height: 100%; overflow: hidden; padding: 10px 12px 8px; border: 1px solid rgba(155,124,255,.15); border-radius: 33px; background: linear-gradient(160deg, #09112b, #050816 85%); color: #F4F7FB; transform: translateZ(1px); }
       .app-phone-status { position: relative; display: flex; align-items: center; justify-content: space-between; height: 18px; font-size: 8px; font-weight: 800; }
       .app-phone-notch { position: absolute; left: 50%; top: -3px; width: 64px; height: 15px; border-radius: 20px; background: #02030a; transform: translateX(-50%); }
       .app-phone-address { margin: 8px 8px 13px; padding: 5px; border-radius: 999px; background: #111a36; color: #B7C0D8; text-align: center; font-size: 8px; }
@@ -1696,14 +1718,14 @@ function GlobalStyles() {
       .app-phone-nav { display: flex; justify-content: space-between; margin: 14px 3px 0; color: #B7C0D8; font-size: 7px; }
       .app-phone-home { width: 52px; height: 3px; margin: 10px auto 0; border-radius: 4px; background: rgba(244,247,251,.55); }
       .app-phone-caption { max-width: 320px; margin-top: 30px; color: #B7C0D8; text-align: center; font-size: 12px; line-height: 1.5; }
-      @keyframes app-phone-float { 0%, 100% { transform: rotateY(-12deg) rotateX(4deg) rotateZ(-4deg) translateY(0); } 50% { transform: rotateY(-5deg) rotateX(1deg) rotateZ(-2deg) translateY(-12px); } }
+      @keyframes app-phone-float { 0%, 100% { transform: rotateY(-24deg) rotateX(6deg) rotateZ(-4deg) translateY(0); } 50% { transform: rotateY(-16deg) rotateX(3deg) rotateZ(-2deg) translateY(-12px); } }
       @media (max-width: 767px) { .app-showcase-wrap { grid-template-columns: 1fr; gap: 56px; } .app-phone-stage { padding: 0 10px; } }
-      @media (prefers-reduced-motion: reduce) { .app-phone { animation: none; transform: rotateY(-8deg) rotateZ(-3deg); } .app-showcase-link { transition: none; } }
+      @media (prefers-reduced-motion: reduce) { .app-phone-tilt { transform: none; transition: none; } .app-phone { animation: none; transform: rotateY(-20deg) rotateZ(-3deg); } .app-showcase-link { transition: none; } }
       .quote-section { position: relative; overflow: hidden; padding: clamp(4rem, 8vw, 7rem) 1.25rem; color: #F4F7FB; background: radial-gradient(ellipse at 75% 45%, rgba(109,94,245,.18), transparent 60%), #050816; }
       .quote-wrap { position: relative; max-width: 1100px; margin: 0 auto; }
       .quote-heading-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
-      .quote-eyebrow, .quote-topic { color: #C6B8FF; font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
-      .quote-heading-row h2 { margin-top: 12px; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; line-height: 1.1; }
+      .quote-topic { color: #C6B8FF; font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+      .quote-heading-row h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; line-height: 1.1; }
       .quote-pause { padding: 10px 16px; border: 1px solid rgba(198,184,255,.4); border-radius: 999px; color: #C6B8FF; font-size: 13px; font-weight: 700; }
       .quote-viewport { margin-top: 36px; overflow: hidden; }
       .quote-viewport.is-paused { overflow-x: auto; }

@@ -7,7 +7,7 @@ const product = (title, intro, how, fit, consider) => ({
     { heading: "Who it's typically for", list: fit },
     { heading: "Things to consider", list: consider },
   ],
-  related: ["/financing", "/faqs", "/contact"],
+  related: ["/faqs", "/contact"],
 });
 
 const industry = (title, intro, uses, considerations, products) => ({
@@ -19,7 +19,7 @@ const industry = (title, intro, uses, considerations, products) => ({
     { heading: "What lenders often look at", list: considerations },
     { heading: "Products to explore", links: products },
   ],
-  related: ["/financing", "/faqs", "/contact"],
+  related: ["/faqs", "/contact"],
 });
 
 const productLinks = {
@@ -131,21 +131,6 @@ export const INFO_PAGES = {
     ],
     related: ["/life-insurance", "/fixed-annuities", "/contact"],
   },
-  "/financing": {
-    eyebrow: "Financing",
-    title: "Financing types",
-    intro: "Different goals call for different capital. Here is a plain-language overview of the options we help you compare.",
-    sections: [
-      { heading: "Explore each option", links: Object.values(productLinks) },
-      {
-        heading: "Not sure where to start?",
-        body: [
-          "Use the qualify calculator on the home page for an estimate of which products may fit your profile, or talk with our team. Estimates are for illustration only and are not an offer or approval.",
-        ],
-      },
-    ],
-    related: ["/faqs", "/contact"],
-  },
   "/financing/sba-loans": product(
     "SBA Loans",
     "Loans partially guaranteed by the U.S. Small Business Administration, offered through participating lenders, often with longer terms and competitive rates.",
@@ -222,7 +207,7 @@ export const INFO_PAGES = {
         ],
       },
     ],
-    related: ["/financing", "/faqs", "/contact"],
+    related: ["/faqs", "/contact"],
   },
   "/industries/construction": industry(
     "Construction",
@@ -466,7 +451,7 @@ export const INFO_PAGES = {
       ["CFPB: Beware of mortgage closing scams", "https://www.consumerfinance.gov/owning-a-home/beware-mortgage-closing-scams/"],
     ],
     note: "This article is general education, not mortgage, investment, tax or legal advice. Loan terms, insurance costs, taxes and buyer obligations vary by lender, property, location and borrower.",
-    related: ["/financing", "/contact", "/faqs"],
+    related: ["/contact", "/faqs"],
   },
   "/articles/business-funding": {
     eyebrow: "Calo Library · Business funding",
@@ -517,7 +502,7 @@ export const INFO_PAGES = {
       ["SBA: Lender Match", "https://www.sba.gov/loans/lender-match/"],
     ],
     note: "This article is general education, not financial, tax or legal advice, and not an offer or approval of financing. Loan availability, eligibility, guarantees and terms depend on the lender, program, business and executed agreement.",
-    related: ["/financing", "/contact", "/faqs"],
+    related: ["/contact", "/faqs"],
   },
   "/sitemap": {
     eyebrow: "CaloCapital",
@@ -528,7 +513,7 @@ export const INFO_PAGES = {
         heading: "Main pages",
         links: [["Home", "/"], ["About", "/about"], ["Life Insurance", "/life-insurance"], ["Fixed Annuities", "/fixed-annuities"], ["Business Owner Coverage", "/business-owner-coverage"], ["Digital Asset Services", "/digital-asset-services"], ["FAQs", "/faqs"], ["Contact", "/contact"]],
       },
-      { heading: "Financing", links: [["All financing types", "/financing"], ...Object.values(productLinks)] },
+      { heading: "Financing", links: Object.values(productLinks) },
       {
         heading: "Calo Library",
         links: [
@@ -557,7 +542,6 @@ export const INFO_PAGES = {
 };
 
 export const INFO_RELATED_LABELS = {
-  "/financing": "All financing types",
   "/faqs": "FAQs",
   "/contact": "Contact us",
   "/life-insurance": "Life insurance",
