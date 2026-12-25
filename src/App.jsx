@@ -7,7 +7,7 @@ import Starfield from "./Starfield.jsx";
 import { LEGAL_UPDATED, privacyIntro, privacySections, termsIntro, termsSections } from "./legalContent.js";
 import { faqGroups, photoCredits } from "./faqContent.js";
 import { DISCLOSURE, SITE_NAME, SITE_ADDRESS, SITE_PHONE, SITE_EMAIL, getRouteMeta, getRouteSchemas } from "./seo.js";
-import { LIFE_INSURANCE_QUOTE_URL } from "./links.js";
+import { CLARITY_CALL_URL, LIFE_INSURANCE_QUOTE_URL } from "./links.js";
 import logoPng from "../public/Calo_purple_mark.png";
 import agencyFamilyPhoto from "../assets/agency-family-pexels.jpg";
 import agencyRetirementPhoto from "../assets/agency-retirement-pexels.jpg";
@@ -544,13 +544,10 @@ function HeroSection() {
         <div className="home-cta">
           <div className="home-cta-content">
             <div>
-              <p className="home-cta-eyebrow">Life insurance starts here</p>
               <h1>Protect the people who count on you.</h1>
-              <p>Request a life insurance quote, or first explore how much coverage your family may need.</p>
             </div>
             <div className="home-cta-actions">
               <a className="home-cta-primary" href={LIFE_INSURANCE_QUOTE_URL}>Request a Life Insurance Quote <span aria-hidden="true">→</span></a>
-              <a className="home-cta-secondary" href="#agency">Explore coverage and tools <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </div>
@@ -728,10 +725,10 @@ function Navbar({ currentPage, setPage, goToSection, navigate }) {
           })}
         </nav>
         <a
-          href={LIFE_INSURANCE_QUOTE_URL}
+          href={CLARITY_CALL_URL}
           className="schedule-call-radiant hidden shrink-0 rounded-none px-4 py-2 text-sm font-black text-[#F4F7FB] transition xl:inline-block"
         >
-          Request a Life Insurance Quote
+          Clarity Call
         </a>
 
         <button
@@ -757,10 +754,10 @@ function Navbar({ currentPage, setPage, goToSection, navigate }) {
               </button>
             ))}
             <a
-              href={LIFE_INSURANCE_QUOTE_URL}
+              href={CLARITY_CALL_URL}
               className="schedule-call-radiant rounded-none px-4 py-2 text-center text-sm font-black text-[#F4F7FB]"
             >
-              Request a Life Insurance Quote
+              Clarity Call
             </a>
           </div>
         </div>
@@ -1652,14 +1649,10 @@ function GlobalStyles() {
       .hero-visual { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #050816; }
       .home-cta { position: absolute; inset: 0 0 0 auto; display: flex; width: min(56%, 820px); align-items: center; justify-content: flex-end; padding: clamp(2rem, 4vw, 5rem); background: linear-gradient(90deg, rgba(5,8,22,0), rgba(5,8,22,.55) 25%, rgba(5,8,22,.9) 100%); }
       .home-cta-content { display: flex; width: 100%; max-width: 620px; flex-direction: column; align-items: flex-start; gap: 1.75rem; margin-left: auto; }
-      .home-cta-eyebrow { margin-bottom: 12px; color: #C6B8FF; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
       .home-cta h1 { max-width: 560px; font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 900; line-height: 1.08; }
-      .home-cta h1 + p { max-width: 500px; margin-top: 16px; color: #B7C0D8; line-height: 1.7; }
       .home-cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-      .home-cta-primary { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: #6D5EF5; color: #fff; font-weight: 800; }
-      .home-cta-primary:hover { background: #8275ff; }
-      .home-cta-secondary { color: #C6B8FF; font-weight: 700; }
-      .home-cta-secondary:hover { color: #fff; }
+      .home-cta-primary { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 0; background: linear-gradient(110deg, #4437b9, #6D5EF5); color: #fff; font-weight: 800; }
+      .home-cta-primary:hover { background: linear-gradient(110deg, #5143cd, #7b6df7); }
       .home-cta-actions a:focus-visible { outline: 2px solid #C6B8FF; outline-offset: 4px; }
       @media (max-width: 767px) {
         .hero-visual { aspect-ratio: auto; overflow: visible; }
@@ -2229,10 +2222,10 @@ function GlobalStyles() {
         .social-icon { width: clamp(2.6rem, 16vw, 3.6rem); }
       }
       .schedule-call-radiant {
-        background: #6D5EF5;
+        background: rgba(109,94,245,.5);
       }
       .schedule-call-radiant:hover {
-        background: #7B6DF7;
+        background: rgba(123,109,247,.5);
       }
       .schedule-call-radiant:focus-visible {
         outline: 2px solid #C6B8FF;
