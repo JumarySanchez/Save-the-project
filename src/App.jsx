@@ -530,10 +530,10 @@ function HeroSection() {
 
   return (
     <section id="home" className="bg-[#050816] text-[#F4F7FB]">
-      <div className="relative aspect-video w-full overflow-hidden">
+      <div className="hero-visual">
         <video
           ref={videoRef}
-          className="absolute inset-0 w-full object-cover"
+          className="hero-video absolute inset-0 w-full object-cover"
           style={{ height: "100%" }}
           src={heroVideoMp4}
           autoPlay
@@ -541,17 +541,17 @@ function HeroSection() {
           loop
           playsInline
         />
-      </div>
-      <div className="home-cta">
-        <div className="home-cta-content">
-          <div>
-            <p className="home-cta-eyebrow">Life insurance starts here</p>
-            <h1>Protect the people who count on you.</h1>
-            <p>Request a life insurance quote, or first explore how much coverage your family may need.</p>
-          </div>
-          <div className="home-cta-actions">
-            <a className="home-cta-primary" href={LIFE_INSURANCE_QUOTE_URL}>Request a Life Insurance Quote <span aria-hidden="true">→</span></a>
-            <a className="home-cta-secondary" href="#agency">Explore coverage and tools <span aria-hidden="true">↓</span></a>
+        <div className="home-cta">
+          <div className="home-cta-content">
+            <div>
+              <p className="home-cta-eyebrow">Life insurance starts here</p>
+              <h1>Protect the people who count on you.</h1>
+              <p>Request a life insurance quote, or first explore how much coverage your family may need.</p>
+            </div>
+            <div className="home-cta-actions">
+              <a className="home-cta-primary" href={LIFE_INSURANCE_QUOTE_URL}>Request a Life Insurance Quote <span aria-hidden="true">→</span></a>
+              <a className="home-cta-secondary" href="#agency">Explore coverage and tools <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
         </div>
       </div>
@@ -1247,7 +1247,15 @@ function AppShowcase() {
                 <div className="app-phone-edge app-phone-edge-top" />
                 <div className="app-phone-edge app-phone-edge-bottom" />
                 <div className="app-phone-screen">
-                  <div className="app-phone-status"><span>9:41</span><span className="app-phone-notch" /><span>● ▰</span></div>
+                  <div className="app-phone-status">
+                    <span>9:41</span>
+                    <span className="app-phone-notch" />
+                    <span className="app-phone-status-icons">
+                      <svg viewBox="0 0 15 10" fill="currentColor"><path d="M1 7h2v2H1zm3-2h2v4H4zm3-2h2v6H7zm3-2h2v8h-2z" /></svg>
+                      <svg viewBox="0 0 14 10" fill="none"><path d="M1 3.5a9 9 0 0 1 12 0M3.3 5.7a5.6 5.6 0 0 1 7.4 0M5.7 8a2 2 0 0 1 2.6 0" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /></svg>
+                      <span className="app-phone-battery" />
+                    </span>
+                  </div>
                   <div className="app-phone-address">app.calocapital.io</div>
                   <div className="app-phone-heading"><strong>Your plan</strong><span>CALO CAPITAL</span></div>
                   <div className="app-phone-tile app-phone-coverage">
@@ -1641,18 +1649,24 @@ function GlobalStyles() {
       .fc-card:focus-visible { outline: 2px solid #C6B8FF; outline-offset: 3px; }
       .fc-card-title { padding: 0; font-family: inherit; font-size: clamp(1.15rem, 2vw, 1.6rem); font-weight: 900; }
       @media (max-width: 767px) { .fc-wrap { grid-template-columns: 1fr; } }
-      .home-cta { padding: clamp(3rem, 6vw, 5rem) 1.25rem; background: radial-gradient(ellipse at 75% 0%, rgba(109,94,245,.22), transparent 55%), #050816; }
-      .home-cta-content { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; max-width: 1500px; margin: 0 auto; }
-      .home-cta-content > div:first-child { flex: 1 1 460px; }
+      .hero-visual { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #050816; }
+      .home-cta { position: absolute; inset: 0 0 0 auto; display: flex; width: min(56%, 820px); align-items: center; justify-content: flex-end; padding: clamp(2rem, 4vw, 5rem); background: linear-gradient(90deg, rgba(5,8,22,0), rgba(5,8,22,.55) 25%, rgba(5,8,22,.9) 100%); }
+      .home-cta-content { display: flex; width: 100%; max-width: 620px; flex-direction: column; align-items: flex-start; gap: 1.75rem; margin-left: auto; }
       .home-cta-eyebrow { margin-bottom: 12px; color: #C6B8FF; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-      .home-cta h1 { max-width: 720px; font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 900; line-height: 1.08; }
-      .home-cta h1 + p { max-width: 600px; margin-top: 16px; color: #B7C0D8; line-height: 1.7; }
-      .home-cta-actions { display: flex; flex: 0 1 auto; flex-direction: column; align-items: flex-start; gap: 16px; }
+      .home-cta h1 { max-width: 560px; font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 900; line-height: 1.08; }
+      .home-cta h1 + p { max-width: 500px; margin-top: 16px; color: #B7C0D8; line-height: 1.7; }
+      .home-cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
       .home-cta-primary { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: #6D5EF5; color: #fff; font-weight: 800; }
       .home-cta-primary:hover { background: #8275ff; }
       .home-cta-secondary { color: #C6B8FF; font-weight: 700; }
       .home-cta-secondary:hover { color: #fff; }
       .home-cta-actions a:focus-visible { outline: 2px solid #C6B8FF; outline-offset: 4px; }
+      @media (max-width: 767px) {
+        .hero-visual { aspect-ratio: auto; overflow: visible; }
+        .hero-video { position: relative; inset: auto; height: auto !important; aspect-ratio: 16 / 9; }
+        .home-cta { position: relative; inset: auto; width: 100%; padding: clamp(2.5rem, 8vw, 4rem) 1.25rem; background: radial-gradient(ellipse at 75% 0%, rgba(109,94,245,.22), transparent 55%), #050816; }
+        .home-cta-content { max-width: 1500px; gap: 1.5rem; }
+      }
       .agency-heading { font-size: clamp(2.2rem, 4.7vw, 3.6rem); font-weight: 900; line-height: 1.08; }
       .agency-subtitle { margin-top: 14px; color: #B7C0D8; }
       .agency-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 48px; align-items: stretch; }
@@ -1681,7 +1695,7 @@ function GlobalStyles() {
       .agency-inflation input { width: 100%; margin-top: 12px; accent-color: #9B7CFF; }
       .agency-calculator { margin-top: 24px; }
       @media (max-width: 767px) { .agency-card, .agency-card-life, .agency-card-annuities { grid-column: 1 / -1; } .agency-grid { margin-top: 32px; } }
-      .app-showcase { position: relative; overflow: hidden; padding: clamp(5rem, 9vw, 8rem) 1.25rem; border-top: 1px solid rgba(183,192,216,.14); color: #F4F7FB; background: radial-gradient(ellipse at 75% 48%, rgba(109,94,245,.25), transparent 44%), #050816; }
+      .app-showcase { position: relative; overflow: hidden; padding: clamp(5rem, 9vw, 8rem) 1.25rem; border-top: 1px solid rgba(183,192,216,.14); color: #F4F7FB; background: radial-gradient(ellipse at 75% 48%, rgba(155,124,255,.22), transparent 44%), #30204F; }
       .app-showcase-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(3rem, 7vw, 7rem); max-width: 1500px; margin: 0 auto; }
       .app-showcase-copy h2 { font-size: clamp(2.4rem, 4.5vw, 3.8rem); font-weight: 900; line-height: 1.06; }
       .app-showcase-intro { max-width: 400px; margin-top: 20px; color: #B7C0D8; font-size: 16px; line-height: 1.7; }
@@ -1696,27 +1710,35 @@ function GlobalStyles() {
       .app-showcase a:focus-visible { outline: 2px solid #C6B8FF; outline-offset: 4px; }
       .app-phone-stage { position: relative; display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; perspective: 1000px; }
       .app-phone-stage::before, .app-phone-stage::after { content: ""; position: absolute; left: 50%; pointer-events: none; }
-      .app-phone-stage::before { bottom: 24px; z-index: 0; width: min(420px, 100%); height: 120px; border-radius: 50%; background: radial-gradient(ellipse, rgba(155,124,255,.42), rgba(109,94,245,.2) 38%, transparent 72%); filter: blur(16px); transform: translateX(-50%); }
-      .app-phone-stage::after { bottom: 38px; z-index: 0; width: min(350px, 88%); height: 48px; border: 1px solid rgba(198,184,255,.9); border-radius: 50%; background: radial-gradient(ellipse at 50% 35%, rgba(198,184,255,.26), rgba(109,94,245,.18) 56%, rgba(5,8,22,.78) 78%); box-shadow: 0 0 10px rgba(198,184,255,.8), 0 0 30px rgba(109,94,245,.72), inset 0 0 18px rgba(198,184,255,.4); transform: translateX(-50%) perspective(400px) rotateX(32deg); }
+      .app-phone-stage::before { bottom: 24px; z-index: 0; width: min(420px, 100%); height: 120px; border-radius: 50%; background: radial-gradient(ellipse, rgba(5,8,22,.8), rgba(109,94,245,.18) 45%, transparent 72%); filter: blur(16px); transform: translateX(-50%); }
+      .app-phone-stage::after { bottom: 38px; z-index: 0; width: min(350px, 88%); height: 48px; border: 1px solid rgba(155,124,255,.55); border-radius: 50%; background: radial-gradient(ellipse at 50% 35%, #262448, #111329 60%, #050816 85%); box-shadow: 0 6px 0 #090b19, 0 9px 16px rgba(5,8,22,.65), 0 0 22px rgba(109,94,245,.35), inset 0 0 14px rgba(155,124,255,.2); transform: translateX(-50%) perspective(400px) rotateX(32deg); }
       .app-phone-interaction { position: relative; z-index: 1; width: 278px; height: 548px; }
       .app-phone-tilt { transform: rotateX(var(--phone-tilt-x, 0deg)) rotateY(var(--phone-tilt-y, 0deg)); transform-style: preserve-3d; transition: transform .2s ease-out; }
-      .app-phone { position: relative; width: 278px; height: 548px; padding: 10px; border: 1px solid rgba(198,184,255,.45); border-radius: 42px; background: linear-gradient(110deg, #7776aa, #292e59 13%, #4b4d7f 87%, #8583b4); box-shadow: 12px 20px 36px rgba(0,0,0,.5), 3px 1px 0 #73739f, 0 0 70px rgba(109,94,245,.2); transform-style: preserve-3d; animation: app-phone-float 7s ease-in-out infinite; }
-      .app-phone::after { content: ""; position: absolute; top: 105px; right: -5px; width: 4px; height: 58px; border-radius: 0 3px 3px 0; background: linear-gradient(#aaa9d4, #35375e); }
-      .app-phone-back { position: absolute; inset: 0; border: 1px solid #9391c0; border-radius: 42px; background: linear-gradient(120deg, #636493, #252a50 45%, #7778a7); transform: translateZ(-26px); }
-      .app-phone-side { position: absolute; top: 36px; bottom: 36px; width: 26px; background: linear-gradient(90deg, #272b51, #8b8cb9 45%, #44496f 75%, #a4a2cf); }
+      .app-phone { position: relative; width: 278px; height: 548px; padding: 10px; border: 1px solid rgba(155,124,255,.32); border-radius: 42px; background: linear-gradient(110deg, #43445f, #101426 13%, #222641 87%, #4b496a); box-shadow: 12px 20px 36px rgba(0,0,0,.65), 3px 1px 0 #30324e, inset 0 0 0 2px rgba(183,192,216,.08), 0 0 48px rgba(109,94,245,.15); transform-style: preserve-3d; animation: app-phone-float 7s ease-in-out infinite; }
+      .app-phone::before, .app-phone::after { content: ""; position: absolute; width: 4px; border-radius: 3px; background: linear-gradient(90deg, #13172a, #51516e, #20243c); }
+      .app-phone::before { top: 110px; left: -4px; height: 42px; box-shadow: 0 52px 0 #35374f; }
+      .app-phone::after { top: 125px; right: -4px; height: 58px; }
+      .app-phone-back { position: absolute; inset: 0; border: 1px solid #45445f; border-radius: 42px; background: linear-gradient(120deg, #33354f, #101326 45%, #383a57); transform: translateZ(-26px); }
+      .app-phone-side { position: absolute; top: 36px; bottom: 36px; width: 26px; background: linear-gradient(90deg, #101426, #45465f 45%, #1d2138 75%, #51516a); }
       .app-phone-side-left { left: 0; transform-origin: left center; transform: rotateY(90deg); }
       .app-phone-side-right { right: 0; transform-origin: right center; transform: rotateY(-90deg); }
-      .app-phone-edge { position: absolute; left: 36px; right: 36px; height: 26px; background: linear-gradient(#8d8db9, #34395f 55%, #777aa8); }
+      .app-phone-edge { position: absolute; left: 36px; right: 36px; height: 26px; background: linear-gradient(#474861, #171b30 55%, #383a53); }
       .app-phone-edge-top { top: 0; transform-origin: center top; transform: rotateX(-90deg); }
       .app-phone-edge-bottom { bottom: 0; transform-origin: center bottom; transform: rotateX(90deg); }
-      .app-phone-screen { position: relative; height: 100%; overflow: hidden; padding: 10px 12px 8px; border: 1px solid rgba(155,124,255,.15); border-radius: 33px; background: linear-gradient(160deg, #09112b, #050816 85%); color: #F4F7FB; transform: translateZ(1px); }
+      .app-phone-screen { position: relative; height: 100%; overflow: hidden; padding: 10px 12px 8px; border: 1px solid rgba(155,124,255,.18); border-radius: 33px; background: linear-gradient(160deg, #0b1128, #050816 85%); color: #F4F7FB; box-shadow: inset 0 0 0 2px rgba(0,0,0,.65); transform: translateZ(1px); }
       .app-phone-status { position: relative; display: flex; align-items: center; justify-content: space-between; height: 18px; font-size: 8px; font-weight: 800; }
       .app-phone-notch { position: absolute; left: 50%; top: -3px; width: 64px; height: 15px; border-radius: 20px; background: #02030a; transform: translateX(-50%); }
-      .app-phone-address { margin: 8px 8px 13px; padding: 5px; border-radius: 999px; background: #111a36; color: #B7C0D8; text-align: center; font-size: 8px; }
+      .app-phone-notch::after { content: ""; position: absolute; top: 5px; right: 8px; width: 5px; height: 5px; border-radius: 50%; background: #172343; box-shadow: inset 0 0 0 1px #303e63; }
+      .app-phone-status-icons { display: flex; align-items: center; gap: 3px; color: #F4F7FB; }
+      .app-phone-status-icons svg { width: 12px; height: 9px; }
+      .app-phone-battery { position: relative; width: 14px; height: 7px; padding: 1px; border: 1px solid rgba(244,247,251,.8); border-radius: 2px; }
+      .app-phone-battery::before { content: ""; display: block; width: 80%; height: 100%; border-radius: 1px; background: #F4F7FB; }
+      .app-phone-battery::after { content: ""; position: absolute; top: 1px; right: -3px; width: 2px; height: 3px; border-radius: 0 1px 1px 0; background: rgba(244,247,251,.8); }
+      .app-phone-address { margin: 8px 8px 13px; padding: 5px; border: 1px solid rgba(183,192,216,.08); border-radius: 999px; background: #10172e; color: #B7C0D8; text-align: center; font-size: 8px; }
       .app-phone-heading { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 9px; }
       .app-phone-heading strong { font-size: 16px; }
       .app-phone-heading span { color: #9B7CFF; font-size: 8px; font-weight: 800; }
-      .app-phone-tile { min-width: 0; padding: 10px; border-radius: 13px; background: #111a36; }
+      .app-phone-tile { min-width: 0; padding: 10px; border: 1px solid rgba(183,192,216,.08); border-radius: 13px; background: linear-gradient(145deg, #151d39, #0d142b); }
       .app-phone-tile > span { display: block; color: #B7C0D8; font-size: 8px; line-height: 1.3; }
       .app-phone-coverage > strong { display: block; margin-top: 3px; font-size: 25px; line-height: 1.2; }
       .app-phone-bars { display: flex; gap: 3px; height: 7px; margin-top: 8px; }
@@ -1741,7 +1763,7 @@ function GlobalStyles() {
       @keyframes app-phone-float { 0%, 100% { transform: rotateY(-24deg) rotateX(6deg) rotateZ(-4deg) translateY(0); } 50% { transform: rotateY(-16deg) rotateX(3deg) rotateZ(-2deg) translateY(-12px); } }
       @media (max-width: 767px) { .app-showcase-wrap { grid-template-columns: 1fr; gap: 56px; } .app-phone-stage { padding: 0 10px; } }
       @media (prefers-reduced-motion: reduce) { .app-phone-tilt { transform: none; transition: none; } .app-phone { animation: none; transform: rotateY(-20deg) rotateZ(-3deg); } .app-showcase-link { transition: none; } }
-      .quote-section { position: relative; overflow: hidden; padding: clamp(4rem, 8vw, 7rem) 1.25rem; border-top: 1px solid rgba(183,192,216,.14); color: #F4F7FB; background: radial-gradient(ellipse at 75% 45%, rgba(109,94,245,.18), transparent 60%), #050816; }
+      .quote-section { position: relative; overflow: hidden; padding: clamp(4rem, 8vw, 7rem) 1.25rem; border-top: 1px solid rgba(183,192,216,.14); color: #F4F7FB; background: radial-gradient(ellipse at 75% 45%, rgba(155,124,255,.22), transparent 60%), #30204F; }
       .quote-wrap { position: relative; max-width: 1500px; margin: 0 auto; }
       .quote-heading-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
       .quote-topic { color: #C6B8FF; font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
