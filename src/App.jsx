@@ -1684,6 +1684,9 @@ function GlobalStyles() {
       .agency-card-action:focus-visible, .agency-card-quote:focus-visible, .agency-facts summary:focus-visible, .agency-facts a:focus-visible, .agency-facts button:focus-visible { outline: 2px solid #C6B8FF; outline-offset: 3px; }
       .agency-card-photo { position: relative; height: clamp(190px, 18vw, 250px); overflow: hidden; }
       .agency-card-photo img { width: 100%; height: 100%; object-fit: cover; }
+      .agency-card-life .agency-card-photo, .agency-card-business .agency-card-photo { height: clamp(230px, 26vw, 340px); }
+      .agency-card-life .agency-card-photo img { object-position: center top; }
+      .agency-card-business .agency-card-photo img { object-position: center 18%; }
       .agency-facts { margin-top: 16px; color: #B7C0D8; font-size: 13px; line-height: 1.6; }
       .agency-facts summary { cursor: pointer; }
       .agency-facts ul { display: grid; gap: 10px; margin: 12px 0; }
