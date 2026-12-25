@@ -6,6 +6,7 @@ import aboutImagePng from "../assets/p.png";
 import featureImg from "../assets/business-feature.jpg";
 import article1 from "../assets/business-article1.jpg";
 import article2 from "../assets/business-article2.jpg";
+import mountainImage from "../assets/mountain.png";
 import logoImg from "../public/Calo_purple_logo.png";
 import article3 from "../assets/business-article3.jpg";
 
@@ -14,7 +15,8 @@ const sectionsWithImages = sectionsHtml
   .replace(/__ARTICLE1_IMG__/g, article1)
   .replace(/__ARTICLE2_IMG__/g, article2)
   .replace(/__ARTICLE3_IMG__/g, article3)
-  .replace(/__LOGO_IMG__/g, logoImg);
+  .replace(/__LOGO_IMG__/g, logoImg)
+  .replace("__MOUNTAIN_IMG__", mountainImage);
 
 const heroHtml = heroRaw;
 export const AGENCY_BG = aboutImagePng;

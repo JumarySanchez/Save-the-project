@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { INFO_RELATED_LABELS } from './infoPages.js';
+import { LIFE_INSURANCE_QUOTE_URL } from './links.js';
 
 const READER_DEFAULTS = {
   textSize: 18,
@@ -365,9 +366,10 @@ function SourcesList({ sources }) {
   );
 }
 
-function ConsultationCTA({ page, navigate }) {
+function ConsultationCTA({ page, navigate, path }) {
   if (page.hideConsultation) return null;
 
+  const isLifeInsuranceArticle = path === '/articles/life-insurance-family-protection';
   const handleConsultationClick = () => {
     // Scroll to consultation form or navigate to contact page
     const consultationForm = document.getElementById('consultation-form');
@@ -392,12 +394,21 @@ function ConsultationCTA({ page, navigate }) {
           </svg>
         </div>
         <div className="consultation-text">
-          <h2 id="consultation-heading">Ready for a consultation?</h2>
+          <h2 id="consultation-heading">{isLifeInsuranceArticle ? 'Ready to explore life insurance coverage?' : 'Ready for a consultation?'}</h2>
           <p>
-            Discuss your financial goals and insurance needs with our team. We're here to help you make informed decisions.
+            {isLifeInsuranceArticle
+              ? 'Take the next step and request a life insurance quote based on your needs.'
+              : "Discuss your financial goals and insurance needs with our team. We're here to help you make informed decisions."}
           </p>
         </div>
-        <button
+        {isLifeInsuranceArticle ? (
+          <a href={LIFE_INSURANCE_QUOTE_URL} className="consultation-button">
+            Request a Life Insurance Quote
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 12l4-4-4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+        ) : <button
           onClick={handleConsultationClick}
           className="consultation-button"
           aria-label="Schedule a consultation"
@@ -406,7 +417,7 @@ function ConsultationCTA({ page, navigate }) {
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M6 12l4-4-4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-        </button>
+        </button>}
       </div>
     </section>
   );
@@ -563,7 +574,7 @@ function ArticleDetail({ page, navigate, path }) {
           <SourcesList sources={page.sources} />
 
           {/* Consultation CTA */}
-          <ConsultationCTA page={page} navigate={navigate} />
+          <ConsultationCTA page={page} navigate={navigate} path={path} />
 
           {/* Contact section */}
           <aside className="article-contact" aria-labelledby="contact-heading">

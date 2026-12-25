@@ -177,11 +177,12 @@ export default function CryptoCandlestickChart() {
     : new Intl.NumberFormat(undefined, { style: "currency", currency: "USD", maximumFractionDigits: latestPrice < 1 ? 6 : 2 }).format(latestPrice);
 
   return (
-    <section id="crypto-markets" className="w-full scroll-mt-20 border-y border-[#B7C0D8]/15 bg-[#050816] px-4 py-14 text-[#F4F7FB] sm:px-8 sm:py-20">
+    <section id="crypto-markets" className="w-full scroll-mt-20 border-t border-[#B7C0D8]/15 bg-[#050816] px-4 py-14 text-[#F4F7FB] sm:px-8 sm:py-20">
       <div className="mx-auto w-full max-w-[1600px]">
         <div className="mb-6 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="sr-only">Live crypto markets</h2>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#C6B8FF]">Market context</p>
+            <h2 className="text-3xl font-bold text-[#F4F7FB] sm:text-4xl">Explore live crypto markets</h2>
             <p className="max-w-2xl text-sm leading-6 text-[#B7C0D8]">
               Explore spot-market price history. Candles refresh every two seconds; market data may be delayed or unavailable.
             </p>
